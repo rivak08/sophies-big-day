@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@200..800&family=Caveat:wght@400..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Newsreader", serif;
+  --font-body: "Lora", serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-accent: "Caveat", cursive;
+  
+  --color-fox-orange: #D96520;
+  --color-primary: #9c4000;
+  --color-background: #fff8f5;
+  --color-on-background: #27180f;
+  --color-surface-variant: #fbddcd;
+  --color-surface-container-low: #fff1ea;
+  --color-surface-container-high: #ffe3d4;
+  --color-on-surface-variant: #574238;
+  --color-secondary-container: #d5e5c1;
+  --color-sage: #A8B896;
+  --color-outline-variant: #dec0b3;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-body;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035;
+    background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  }
+}
+
+.washi-tape {
+  @apply absolute h-8 w-24 opacity-80;
+  background-color: rgba(217, 101, 32, 0.4);
+  transform: rotate(-5deg);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  mask-image: url(https://www.transparenttextures.com/patterns/asfalt-light.png);
+}
+
+.polaroid-frame {
+  @apply bg-white p-4 pb-12 shadow-xl border border-black/5;
+}
+
+.paper-texture {
+  background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDLBStUjlXqPucz4e4J4hvTQ66I09Gfu9XxNecQEEeIwXcCG-y3_NswPZVEXlySnsUdGwOANVL6xYmDIHzKfK78FeY9arvmjiv4VtjMMcjGDHX6DPzVkEJwFYVS3zZqHrWpBiVNLTHp_jEiZ3Xqgg84QmZCLgoclrsKeC0CIewZqQ_6cMPm8Z5R67s_oBZPMbvvhPjn1-Q9Mot3jQn6HRMLqDEZXCDhBHb5GCDbrvwTaYLK31HrjOGQqM-PJq6Eir_dKu7G1a8JyXc);
+}
+
+.tonal-shift {
+  background: linear-gradient(to bottom, #fff8f5, #f2d4c5);
+}
+
+.scrapbook-bg {
+  background-color: #fff8f5;
+  background-image: 
+    linear-gradient(90deg, rgba(213, 229, 193, 0.08) 50%, transparent 50%),
+    linear-gradient(rgba(213, 229, 193, 0.08) 50%, transparent 50%),
+    linear-gradient(90deg, rgba(222, 192, 179, 0.05) 50%, transparent 50%),
+    linear-gradient(rgba(222, 192, 179, 0.05) 50%, transparent 50%);
+  background-size: 200px 200px, 200px 200px, 400px 400px, 400px 400px;
+  background-position: 0 0, 0 0, 100px 100px, 100px 100px;
+}
+
+.drop-cap::first-letter {
+  @apply text-6xl font-headline italic float-left mr-3 mt-1 text-primary;
+  line-height: 0.8;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
